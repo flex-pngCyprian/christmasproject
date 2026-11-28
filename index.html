@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve Christmas facts you probably didn’t know</title>
+<meta name="description" content="Twelve surprising Christmas facts from around the world, with a live countdown.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0e1b33; --deep:#16264a; --snow:#f3f6fb; --mist:#b9c6de;
+  --red:#e5484d; --gold:#f2c14e; --green:#3fae7a; --ice:#7cc4ff;
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--snow);font:400 1.0625rem/1.65 var(--sans);
+  background-image:radial-gradient(circle at 50% -10%,var(--deep),var(--night) 60%)}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* Lights: the one memorable thing */
+.lights{display:flex;justify-content:space-between;padding:0 2vw;height:56px;position:relative;overflow:hidden}
+.lights::before{content:"";position:absolute;left:-2%;right:-2%;top:-30px;height:44px;border-bottom:2px solid #2c3f6b;border-radius:0 0 50% 50%/0 0 100% 100%}
+.bulb{width:14px;height:22px;border-radius:50% 50% 55% 55%;margin-top:12px;background:var(--c);
+  box-shadow:0 0 14px 3px var(--c);animation:glow 3.2s ease-in-out infinite;animation-delay:var(--d)}
+.bulb:nth-child(4n+1){--c:var(--red)} .bulb:nth-child(4n+2){--c:var(--gold)}
+.bulb:nth-child(4n+3){--c:var(--green)} .bulb:nth-child(4n){--c:var(--ice)}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.bulb{animation:none}html{scroll-behavior:auto}}
+
+main{max-width:1000px;margin:0 auto;padding:3rem 1.5rem 4rem}
+h1{font:400 clamp(2.4rem,7vw,4.6rem)/1.05 var(--serif);margin:0 0 1rem;max-width:14ch;letter-spacing:-.01em}
+.lede{color:var(--mist);max-width:52ch;margin:0 0 2rem}
+.count{display:inline-flex;align-items:baseline;gap:.6rem;margin:0 0 2.5rem;
+  padding:.6rem 1.1rem;border:1px solid #2c3f6b;border-radius:999px;background:rgba(22,38,74,.6)}
+.count strong{font:400 2rem/1 var(--serif);color:var(--gold)}
+
+.pick{margin:0 0 4rem;padding:1.6rem 1.8rem;border-left:4px solid var(--red);background:rgba(22,38,74,.55);border-radius:0 12px 12px 0}
+.pick p{margin:0 0 1.2rem;font:400 1.35rem/1.45 var(--serif);max-width:44ch;min-height:4.4em}
+button{font:600 1rem var(--sans);padding:.7rem 1.4rem;border:0;border-radius:999px;background:var(--gold);color:#2a1d00;cursor:pointer}
+button:hover{background:#ffd36e}
+
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:2.6rem 3.5rem}
+.facts li{position:relative;padding-left:2rem}
+.facts li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.facts li:nth-child(4n+1){--c:var(--red)} .facts li:nth-child(4n+2){--c:var(--gold)}
+.facts li:nth-child(4n+3){--c:var(--green)} .facts li:nth-child(4n){--c:var(--ice)}
+.facts h2{font:400 1.35rem/1.25 var(--serif);margin:0 0 .4rem}
+.facts p{margin:0;color:var(--mist);max-width:44ch}
+.facts li.hit h2{color:var(--gold)}
+
+footer{border-top:1px solid #2c3f6b;padding:1.5rem;text-align:center;color:var(--mist);font-size:.95rem}
+@media (max-width:700px){.facts{grid-template-columns:1fr}.pick p{min-height:0}}
+</style>
+</head>
+<body>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<main>
+  <h1>Twelve things you didn’t know about Christmas</h1>
+  <p class="lede">From a song sung in orbit to a fried chicken feast in Tokyo, here is what people do, and how it all started.</p>
+  <p class="count" aria-live="polite"><strong id="days">–</strong><span id="daysLabel">days until Christmas</span></p>
+
+  <section class="pick" aria-label="Random fact">
+    <p id="pickText" aria-live="polite">Not sure where to start? Pick a fact at random.</p>
+    <button id="pickBtn" type="button">Show me a fact</button>
+  </section>
+
+  <ul class="facts" id="facts">
+    <li><h2>Jingle Bells went to space</h2><p>In December 1965, the Gemini 6 astronauts played it with a harmonica and small bells, making it the first song played in space.</p></li>
+    <li><h2>Japan celebrates with fried chicken</h2><p>A 1974 KFC campaign made a bucket of chicken a Christmas tradition. Families still order theirs weeks ahead.</p></li>
+    <li><h2>Iceland has thirteen Yule Lads</h2><p>Instead of one Santa, thirteen mischievous brothers visit children on the thirteen nights before Christmas.</p></li>
+    <li><h2>Christmas was once illegal</h2><p>England’s Parliament banned the celebration in 1647, and Massachusetts fined people for observing it from 1659 to 1681.</p></li>
+    <li><h2>Rudolph began as a store giveaway</h2><p>Robert L. May wrote the story in 1939 for the Montgomery Ward department store, which handed out copies to shoppers.</p></li>
+    <li><h2>Tree lighting started with workers</h2><p>Construction workers at Rockefeller Center set up a modest tree in 1931. The first official lighting came two years later.</p></li>
+    <li><h2>Santa tracking began with a typo</h2><p>A 1955 Sears ad printed the wrong phone number, so children called a military hotline. The staff answered with Santa’s location, and NORAD has tracked him since.</p></li>
+    <li><h2>Norwegians hide their brooms</h2><p>Folklore says witches and spirits roam on Christmas Eve, so many families put the brooms out of sight.</p></li>
+    <li><h2>Caracas goes roller skating</h2><p>Many people in the Venezuelan capital skate to early morning Mass in December, and some streets close to cars.</p></li>
+    <li><h2>The poinsettia comes from Mexico</h2><p>Joel Poinsett, the first US ambassador to Mexico, brought it home. National Poinsettia Day marks his death on December 12, 1851.</p></li>
+    <li><h2>Santa’s look took decades to settle</h2><p>Cartoonist Thomas Nast drew a plump, bearded Santa in the 1860s and 1870s, long before any soft drink ad used him.</p></li>
+    <li><h2>The US made it official in 1870</h2><p>Christmas became a federal holiday on June 26, 1870, along with a few other days, for federal workers in Washington, DC.</p></li>
+  </ul>
+</main>
+<footer>Happy holidays. Served from a tiny Docker container.</footer>
+
+<script>
+(function(){
+  // string of lights
+  var lights=document.getElementById('lights'),n=Math.max(12,Math.floor(window.innerWidth/48));
+  for(var i=0;i<n;i++){var b=document.createElement('span');b.className='bulb';b.style.setProperty('--d',(i*0.37%3.2)+'s');lights.appendChild(b);}
+
+  // countdown to December 25
+  var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var xmas=new Date(now.getFullYear(),11,25);
+  if(today>xmas)xmas=new Date(now.getFullYear()+1,11,25);
+  var d=Math.round((xmas-today)/86400000);
+  var days=document.getElementById('days'),label=document.getElementById('daysLabel');
+  if(d===0){days.textContent='Today';label.textContent='is Christmas. Merry Christmas!';}
+  else{days.textContent=d;label.textContent=d===1?'day until Christmas':'days until Christmas';}
+
+  // random fact
+  var items=[].slice.call(document.querySelectorAll('#facts li')),last=-1,txt=document.getElementById('pickText');
+  document.getElementById('pickBtn').addEventListener('click',function(){
+    var i;do{i=Math.floor(Math.random()*items.length)}while(i===last);last=i;
+    items.forEach(function(li){li.classList.remove('hit')});
+    items[i].classList.add('hit');
+    txt.textContent=items[i].querySelector('h2').textContent+'. '+items[i].querySelector('p').textContent;
+  });
+})();
+</script>
+</body>
+</html>
